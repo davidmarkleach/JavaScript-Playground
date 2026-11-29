@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="gh4-studio.css" />
+		<title>GH4 Studio</title>
+	</head>
+	<body>
+		<header class="gs-header">
+			<a class="gs-home" href="index.html">&larr; Playground</a>
+			<h1>GH4 Studio</h1>
+			<p class="gs-tagline">Vertical metadata + an Alexa-style look for Lumix GH4 clips. Everything runs in your browser — nothing is uploaded.</p>
+		</header>
+
+		<main class="gs-main">
+			<label id="drop" class="gs-drop">
+				<input id="file" type="file" accept="video/*,.mov,.mp4,.MOV,.MP4" hidden />
+				<strong>Choose a GH4 clip</strong>
+				<span>.MOV or .MP4 — drop it here or tap</span>
+			</label>
+
+			<section id="workspace" class="gs-workspace hidden">
+				<div class="gs-viewer">
+					<div class="gs-canvas-wrap">
+						<canvas id="view"></canvas>
+						<input id="wipe" class="gs-wipe" type="range" min="0" max="1" step="0.001" value="0" aria-label="Before / after wipe" />
+					</div>
+					<div class="gs-transport">
+						<button id="play" class="gs-btn">Play</button>
+						<input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Scrub" />
+						<span id="time" class="gs-mono">0:00</span>
+					</div>
+					<p class="gs-hint">Drag the slider on the image to compare before / after.</p>
+				</div>
+
+				<div class="gs-panel">
+					<div class="gs-card">
+						<h2>1 · Vertical metadata</h2>
+						<p id="file-info" class="gs-mono gs-small"></p>
+						<div class="gs-seg" id="rotation">
+							<button data-rot="0">Landscape</button>
+							<button data-rot="90">Vertical ↻</button>
+							<button data-rot="270">Vertical ↺</button>
+							<button data-rot="180">Upside-down</button>
+						</div>
+						<p class="gs-small">Pick the way the camera was turned. ↻ = shot with the grip at the top. Writing the tag is lossless: the video isn't re-encoded, only the track's display matrix changes.</p>
+						<button id="save-rot" class="gs-btn gs-primary">Save vertical copy</button>
+					</div>
+
+					<div class="gs-card">
+						<h2>2 · Alexa-style look</h2>
+						<div class="gs-seg" id="input">
+							<button data-input="vlog">V-Log L</button>
+							<button data-input="rec709">Cine-D / Standard</button>
+						</div>
+						<div class="gs-sliders">
+							<label>Exposure <output data-for="exposure"></output><input data-k="exposure" type="range" min="-3" max="3" step="0.05" /></label>
+							<label>Warmth <output data-for="warmth"></output><input data-k="warmth" type="range" min="-1" max="1" step="0.01" /></label>
+							<label>Tint <output data-for="tint"></output><input data-k="tint" type="range" min="-1" max="1" step="0.01" /></label>
+							<label>Contrast <output data-for="contrast"></output><input data-k="contrast" type="range" min="3" max="8" step="0.05" /></label>
+							<label>Saturation <output data-for="saturation"></output><input data-k="saturation" type="range" min="0" max="1.5" step="0.01" /></label>
+							<label>Film colour <output data-for="filmic"></output><input data-k="filmic" type="range" min="0" max="1" step="0.01" /></label>
+						</div>
+						<div class="gs-row">
+							<button id="reset" class="gs-btn">Reset</button>
+							<button id="save-lut" class="gs-btn gs-primary">Download .cube LUT</button>
+						</div>
+						<p class="gs-small">Best quality: apply the LUT to the original clip in Resolve, Premiere or Final Cut.</p>
+					</div>
+
+					<div class="gs-card">
+						<h2>3 · Quick export</h2>
+						<p class="gs-small">Bakes the look and the vertical orientation into a new video, recorded in real time at up to 1080p. Handy for a phone; use the LUT for anything serious.</p>
+						<button id="export" class="gs-btn gs-primary">Export graded video</button>
+						<div id="progress" class="gs-progress hidden"><div></div></div>
+					</div>
+				</div>
+			</section>
+
+			<p id="status" class="gs-status" role="status"></p>
+		</main>
+
+		<video id="video" playsinline muted hidden></video>
+		<script src="gh4-look.js"></script>
+		<script src="gh4-studio.js"></script>
+	</body>
+</html>
