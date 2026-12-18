@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="cinemark-showtimes.css" />
+		<title>Next Showtimes · Cinemark</title>
+	</head>
+	<body>
+		<header class="cm-header">
+			<a class="cm-home" href="index.html">&larr; Playground</a>
+			<h1>Next Showtimes</h1>
+			<p class="cm-tagline">The next movie times with seats left at Cinemark theatres near you.</p>
+		</header>
+
+		<main class="cm-main">
+			<!-- API key -->
+			<details id="key-panel" class="cm-card cm-key">
+				<summary id="key-summary">Bowmark API key</summary>
+				<p class="cm-small">
+					Showtimes come from the Bowmark Cinemark API. Paste your key from
+					<a href="https://bowmark.ai/dashboard/keys" target="_blank" rel="noopener">bowmark.ai/dashboard/keys</a>.
+					It is kept only in this browser (localStorage) and sent only to api.bowmark.ai.
+				</p>
+				<form id="key-form" class="cm-row">
+					<input id="key-input" type="password" placeholder="bmk_..." autocomplete="off" spellcheck="false" />
+					<button type="submit" class="cm-btn">Save</button>
+					<button type="button" id="key-clear" class="cm-btn cm-btn-ghost">Forget</button>
+				</form>
+			</details>
+
+			<!-- Search -->
+			<form id="search-form" class="cm-card cm-row cm-search">
+				<label class="cm-field">
+					<span>ZIP code</span>
+					<input id="zip-input" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="75024" required />
+				</label>
+				<label class="cm-field">
+					<span>Within</span>
+					<select id="radius-input">
+						<option value="10">10 mi</option>
+						<option value="25" selected>25 mi</option>
+						<option value="50">50 mi</option>
+						<option value="100">100 mi</option>
+					</select>
+				</label>
+				<button type="submit" class="cm-btn cm-btn-primary">Find theatres</button>
+			</form>
+
+			<p id="status" class="cm-status" role="status" aria-live="polite"></p>
+
+			<!-- Theatres -->
+			<section id="theatre-section" class="hidden">
+				<h2 class="cm-h2">Theatres</h2>
+				<div id="theatre-list" class="cm-theatres"></div>
+			</section>
+
+			<!-- Showtimes -->
+			<section id="showtime-section" class="hidden">
+				<div class="cm-showtime-head">
+					<div>
+						<h2 id="theatre-name" class="cm-h2"></h2>
+						<p id="theatre-meta" class="cm-small"></p>
+					</div>
+					<label class="cm-field cm-date">
+						<span>Date</span>
+						<select id="date-select"></select>
+					</label>
+				</div>
+
+				<div class="cm-card">
+					<h3 class="cm-h3">Next available</h3>
+					<ol id="next-list" class="cm-next"></ol>
+				</div>
+
+				<h3 class="cm-h3">By movie</h3>
+				<div id="movie-list" class="cm-movies"></div>
+			</section>
+		</main>
+
+		<footer class="cm-footer">
+			Data from cinemark.com via <a href="https://bowmark.ai/sites/cinemark" target="_blank" rel="noopener">Bowmark</a>.
+			Not affiliated with Cinemark.
+		</footer>
+
+		<script src="cinemark-showtimes.js"></script>
+	</body>
+</html>
