@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "bowmark-cinemark": {
-      "type": "http",
-      "url": "https://api.bowmark.ai/mcp/site/cinemark"
-    }
-  }
-}
